@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+ # WorkdayPilot
 
-## Getting Started
+**Calculate Working Days. Plan Deadlines Smarter.**
 
-First, run the development server:
+WorkdayPilot is a fast, privacy-conscious, SEO-ready suite of browser-based business day and deadline calculators built with Next.js (App Router), TypeScript, Tailwind CSS, and Vitest.
+
+## Features (MVP 1.0)
+
+- **Business Days Calculator (`/business-days-calculator/`)**: Count working days, total calendar days, and non-working weekdays between two dates with boundary controls and an extensible country/region selector architecture.
+- **Business Days Between Dates (`/business-days-between-dates/`)**: Measure turnaround days between two dates with instant date swapping and explicit inclusive/exclusive boundary rules.
+- **Add Business Days (`/add-business-days/`)**: Project future deadlines using presets (`5, 10, 15, 20, 30, 60, 90`) or custom counts up to `50,000`.
+- **Subtract Business Days (`/subtract-business-days/`)**: Work backward from a target deadline to find start dates while validating against negative inputs.
+- **Custom Weekend Calculator (`/custom-weekend-calculator/`)**: Configure any Monday–Sunday working schedule (e.g., 4-day weeks, Fri/Sat weekends, or 6-day operations).
+- **Safe Date-Only Arithmetic**: Pure integer civil calendar calculations avoid local-to-UTC timezone drift and DST off-by-one bugs.
+- **Technical SEO**: Unique page metadata, canonical URLs, Open Graph tags, `WebApplication` and `BreadcrumbList` JSON-LD, `sitemap.xml`, `robots.txt`, and custom `404`.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+See `.env.example`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `NEXT_PUBLIC_SITE_URL` (optional): Canonical production URL (for example `https://workdaypilot.com`). When omitted on Vercel, `VERCEL_PROJECT_PRODUCTION_URL` or `VERCEL_URL` is used automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository into Vercel with the default Next.js preset.
+3. (Optional) Add `NEXT_PUBLIC_SITE_URL` in Vercel Project Settings -> Environment Variables once your custom domain is connected.
+4. Deploy and verify `/sitemap.xml`, `/robots.txt`, and all calculator routes.

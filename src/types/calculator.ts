@@ -44,7 +44,7 @@ export type ShiftDirection = "add" | "subtract";
 
 export interface ShiftBusinessDaysInput {
   startDate: string;
-  days: number;
+  days: number | string;
   direction: ShiftDirection;
   nonWorkingDays: DayOfWeek[];
   countryCode?: CountryCode;
