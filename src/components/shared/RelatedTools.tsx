@@ -27,7 +27,7 @@ export function RelatedTools({ currentSlug }: RelatedToolsProps) {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {related.map((tool) => (
           <Link
             key={tool.slug}

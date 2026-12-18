@@ -3,7 +3,8 @@ export type ToolIconKey =
   | "calendar-range"
   | "calendar-plus"
   | "calendar-minus"
-  | "sliders-horizontal";
+  | "sliders-horizontal"
+  | "calendar-check";
 
 export interface CalculatorToolMeta {
   slug: string;
@@ -23,6 +24,15 @@ export const CALCULATOR_TOOLS: CalculatorToolMeta[] = [
     description:
       "Count working days, calendar days, and weekends between two dates with flexible start and end boundary rules.",
     icon: "calendar-days",
+  },
+  {
+    slug: "business-days-excluding-holidays",
+    href: "/business-days-excluding-holidays/",
+    title: "Business Days Excluding Holidays",
+    shortTitle: "Excluding Holidays",
+    description:
+      "Count working days while excluding US, UK, Canadian, or Australian public holidays by region plus custom holidays.",
+    icon: "calendar-check",
   },
   {
     slug: "business-days-between-dates",

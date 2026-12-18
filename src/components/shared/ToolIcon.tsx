@@ -1,4 +1,5 @@
 import {
+  CalendarCheck,
   CalendarDays,
   CalendarMinus,
   CalendarPlus,
@@ -24,5 +25,7 @@ export function ToolIcon({ icon, className = "h-5 w-5" }: ToolIconProps) {
       return <CalendarMinus className={className} aria-hidden="true" />;
     case "sliders-horizontal":
       return <SlidersHorizontal className={className} aria-hidden="true" />;
+    case "calendar-check":
+      return <CalendarCheck className={className} aria-hidden="true" />;
   }
 }

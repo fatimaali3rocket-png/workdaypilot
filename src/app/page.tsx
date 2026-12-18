@@ -161,7 +161,7 @@ export default function HomePage() {
                   href="#popular-tools"
                   className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#172033] transition-colors hover:bg-[#F8FAFC]"
                 >
-                  <span>Explore All 5 Tools</span>
+                  <span>Explore All 6 Tools</span>
                 </a>
               </div>
 
