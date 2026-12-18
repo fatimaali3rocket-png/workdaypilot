@@ -79,7 +79,7 @@ export default function SubtractBusinessDaysPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd
         data={buildWebApplicationSchema({
-          name: "WorkdayPilot Subtract Business Days Calculator",
+          name: "BizDayPilot Subtract Business Days Calculator",
           description:
             "Subtract working days from a reference deadline while skipping weekends and non-working weekdays.",
           path: "/subtract-business-days/",

@@ -77,7 +77,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-[#E2E8F0] pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; <CurrentYear /> WorkdayPilot. All rights reserved.
+            &copy; <CurrentYear /> BizDayPilot. All rights reserved.
           </p>
           <p>
             All date calculations run locally in your browser without storing your inputs.

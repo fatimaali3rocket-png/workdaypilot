@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema } from "@/lib/seo/structuredData";
 export const metadata: Metadata = createPageMetadata({
   title: "Terms of Use",
   description:
-    "Terms of Use for WorkdayPilot business day and deadline calculators.",
+    "Terms of Use for BizDayPilot business day and deadline calculators.",
   path: "/terms/",
 });
 
@@ -34,7 +34,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-bold text-[#163A5F]">1. Acceptance of Terms</h2>
           <p className="mt-2">
-            By accessing or using WorkdayPilot, you agree to these Terms of Use. If you
+            By accessing or using BizDayPilot, you agree to these Terms of Use. If you
             do not agree, please discontinue use of the website.
           </p>
         </section>
@@ -44,7 +44,7 @@ export default function TermsPage() {
             2. Informational &amp; Planning Purpose
           </h2>
           <p className="mt-2">
-            WorkdayPilot calculators are provided as general planning utilities. While we
+            BizDayPilot calculators are provided as general planning utilities. While we
             test our calendar logic carefully, you remain responsible for verifying
             critical legal, contractual, financial, payroll, or regulatory deadlines—
             especially where national, state, provincial, or industry-specific public
@@ -65,9 +65,9 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-bold text-[#163A5F]">4. Disclaimer of Warranties</h2>
           <p className="mt-2">
-            WorkdayPilot is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;
+            BizDayPilot is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;
             without warranties of any kind, express or implied. To the fullest extent
-            permitted by applicable law, WorkdayPilot disclaims liability for any direct
+            permitted by applicable law, BizDayPilot disclaims liability for any direct
             or indirect losses arising from reliance on calculated outputs.
           </p>
         </section>

@@ -46,7 +46,7 @@ const EDITORIAL: ToolEditorialData = {
     "If you want every workday from Monday through Friday inclusive (5 days), check both boundary boxes. If you need strictly the days strictly in between two dates (excluding both endpoints), uncheck both boxes.",
   ],
   limitations: [
-    "If you enter a start date that is later than the end date, WorkdayPilot evaluates the range chronologically and displays a clear notice so you know the endpoints were ordered.",
+    "If you enter a start date that is later than the end date, BizDayPilot evaluates the range chronologically and displays a clear notice so you know the endpoints were ordered.",
     "Public and bank holidays are not deducted in MVP 1.0.",
   ],
   faqs: [
@@ -82,7 +82,7 @@ export default function BusinessDaysBetweenDatesPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd
         data={buildWebApplicationSchema({
-          name: "WorkdayPilot Business Days Between Dates",
+          name: "BizDayPilot Business Days Between Dates",
           description:
             "Measure working days between two dates with inclusive or exclusive boundary rules and quick date swapping.",
           path: "/business-days-between-dates/",

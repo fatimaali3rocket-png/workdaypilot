@@ -8,9 +8,9 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbSchema } from "@/lib/seo/structuredData";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About WorkdayPilot",
+  title: "About BizDayPilot",
   description:
-    "Learn about WorkdayPilot's focused approach to accurate, privacy-conscious working day and deadline calculations.",
+    "Learn about BizDayPilot's focused approach to accurate, privacy-conscious working day and deadline calculations.",
   path: "/about/",
 });
 
@@ -27,22 +27,22 @@ export default function AboutPage() {
 
       <header>
         <h1 className="text-3xl font-bold tracking-tight text-[#163A5F] sm:text-4xl">
-          About WorkdayPilot
+          About BizDayPilot
         </h1>
         <p className="mt-3 text-lg leading-relaxed text-[#64748B]">
-          WorkdayPilot is a focused suite of business-day and deadline calculators
+          BizDayPilot is a focused suite of business-day and deadline calculators
           designed to replace fragile spreadsheet formulas with fast, transparent math.
         </p>
       </header>
 
       <div className="mt-8 space-y-6">
         <section className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
-          <h2 className="text-xl font-bold text-[#163A5F]">Why We Built WorkdayPilot</h2>
+          <h2 className="text-xl font-bold text-[#163A5F]">Why We Built BizDayPilot</h2>
           <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
             Calculating working days seems simple until you run into ambiguous boundary
             rules, daylight saving time shifts, leap years, or non-standard workweeks.
             Many online date tools bury simple questions under ads, clutter, or unclear
-            inclusive-versus-exclusive logic. WorkdayPilot focuses exclusively on working
+            inclusive-versus-exclusive logic. BizDayPilot focuses exclusively on working
             day calculations so every result explains exactly how it was produced.
           </p>
         </section>

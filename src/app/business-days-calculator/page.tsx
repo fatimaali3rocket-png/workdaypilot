@@ -43,7 +43,7 @@ const EDITORIAL: ToolEditorialData = {
     "Click Calculate to view working days, calendar days, and the weekday-by-weekday breakdown.",
   ],
   howCalculationWorks: [
-    "WorkdayPilot parses your selected YYYY-MM-DD dates using civil calendar arithmetic rather than local-to-UTC timestamp conversion, which prevents daylight saving time shifts or off-by-one timezone errors.",
+    "BizDayPilot parses your selected YYYY-MM-DD dates using civil calendar arithmetic rather than local-to-UTC timestamp conversion, which prevents daylight saving time shifts or off-by-one timezone errors.",
     "After applying your start and end boundary checkboxes, the engine counts complete 7-day weeks and any remaining weekdays in O(1) time, then subtracts every occurrence of your configured non-working weekdays.",
   ],
   limitations: [
@@ -81,7 +81,7 @@ export default function BusinessDaysCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd
         data={buildWebApplicationSchema({
-          name: "WorkdayPilot Business Days Calculator",
+          name: "BizDayPilot Business Days Calculator",
           description:
             "Count working days, calendar days, and non-working weekdays between two calendar dates.",
           path: "/business-days-calculator/",

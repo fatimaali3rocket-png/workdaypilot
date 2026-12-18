@@ -6,15 +6,16 @@ import type { ShiftBusinessDaysResult } from "@/types/calculator";
 
 interface ShiftResultPanelProps {
   result: ShiftBusinessDaysResult;
+  isStale?: boolean;
 }
 
-export function ShiftResultPanel({ result }: ShiftResultPanelProps) {
+export function ShiftResultPanel({ result, isStale = false }: ShiftResultPanelProps) {
   const isAdd = result.direction === "add";
   const startLabel = isAdd ? "Original Start Date" : "Reference Date";
   const countLabel = isAdd ? "Business Days Added" : "Business Days Subtracted";
 
   const copySummary = [
-    `WorkdayPilot Result`,
+    `BizDayPilot Result`,
     `Final Calculated Date: ${formatLongDate(result.finalDate)} (${result.finalDate})`,
     `${startLabel}: ${formatLongDate(result.startDate)} (${result.startDate})`,
     `${countLabel}: ${result.businessDaysCount.toLocaleString("en-US")}`,
@@ -29,9 +30,16 @@ export function ShiftResultPanel({ result }: ShiftResultPanelProps) {
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-            Final Calculated Date
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+              Final Calculated Date
+            </span>
+            {isStale && (
+              <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
+                Inputs changed — press Calculate to update
+              </span>
+            )}
+          </div>
           <h3 className="mt-1 text-2xl font-bold text-[#163A5F] sm:text-3xl">
             {formatLongDate(result.finalDate)}
           </h3>

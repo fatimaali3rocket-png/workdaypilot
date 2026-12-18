@@ -20,7 +20,7 @@ export function RangeResultPanel({
   showWeekdayBreakdown = true,
 }: RangeResultPanelProps) {
   const copySummary = [
-    `WorkdayPilot Result`,
+    `BizDayPilot Result`,
     `Range: ${formatLongDate(result.effectiveStartDate)} to ${formatLongDate(result.effectiveEndDate)}`,
     `${primaryLabel}: ${result.workingDays.toLocaleString("en-US")}`,
     `Total Calendar Days: ${result.totalCalendarDays.toLocaleString("en-US")}`,

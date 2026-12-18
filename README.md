@@ -1,8 +1,8 @@
- # WorkdayPilot
+ # BizDayPilot
 
 **Calculate Working Days. Plan Deadlines Smarter.**
 
-WorkdayPilot is a fast, privacy-conscious, SEO-ready suite of browser-based business day and deadline calculators built with Next.js (App Router), TypeScript, Tailwind CSS, and Vitest.
+BizDayPilot is a fast, privacy-conscious, SEO-ready suite of browser-based business day and deadline calculators built with Next.js (App Router), TypeScript, Tailwind CSS, and Vitest.
 
 ## Features (MVP 1.0)
 
@@ -36,7 +36,7 @@ npm run build
 
 See `.env.example`:
 
-- `NEXT_PUBLIC_SITE_URL` (optional): Canonical production URL (for example `https://workdaypilot.com`). When omitted on Vercel, `VERCEL_PROJECT_PRODUCTION_URL` or `VERCEL_URL` is used automatically.
+- `NEXT_PUBLIC_SITE_URL` (optional): Canonical production URL (for example `https://www.bizdaypilot.com`). When omitted on Vercel, `VERCEL_PROJECT_PRODUCTION_URL` or `VERCEL_URL` is used automatically.
 
 ## Deploying to Vercel
 

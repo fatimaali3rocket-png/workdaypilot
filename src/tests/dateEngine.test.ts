@@ -5,6 +5,7 @@ import {
   calculateBusinessDaysRange,
   shiftBusinessDays,
 } from "@/lib/date-calculations/engine";
+import { validateBusinessDaysInput } from "@/lib/validation/dateValidation";
 import {
   DEFAULT_WEEKEND_DAYS,
   getDayOfWeekFromISO,
@@ -427,6 +428,123 @@ describe("shiftBusinessDays", () => {
       nonWorkingDays: [0, 1, 2, 3, 4, 5, 6],
     });
     expect(allOff.ok).toBe(false);
+  });
+
+  it("handles weekend start dates, month-ends, century leap rules, DST transitions, and custom weekends when adding", () => {
+    // Saturday + 1 business day (Sat/Sun weekend) -> Monday
+    const satPlusOne = shiftBusinessDays({
+      startDate: "2026-05-02",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(satPlusOne.ok && satPlusOne.data.finalDate).toBe("2026-05-04");
+
+    // Sunday + 1 business day -> Monday
+    const sunPlusOne = shiftBusinessDays({
+      startDate: "2026-05-03",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(sunPlusOne.ok && sunPlusOne.data.finalDate).toBe("2026-05-04");
+
+    // Month-end boundary: 2026-01-30 (Fri) + 1 -> 2026-02-02 (Mon)
+    const monthEnd = shiftBusinessDays({
+      startDate: "2026-01-30",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(monthEnd.ok && monthEnd.data.finalDate).toBe("2026-02-02");
+
+    // Leap day start: 2024-02-29 (Thu) + 1 -> 2024-03-01 (Fri)
+    const leapDayStart = shiftBusinessDays({
+      startDate: "2024-02-29",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(leapDayStart.ok && leapDayStart.data.finalDate).toBe("2024-03-01");
+
+    // Century leap year (2000 is leap): 2000-02-28 (Mon) + 2 -> 2000-03-01 (Wed)
+    const centuryLeap = shiftBusinessDays({
+      startDate: "2000-02-28",
+      days: 2,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(centuryLeap.ok && centuryLeap.data.finalDate).toBe("2000-03-01");
+
+    // Century non-leap year (1900 is not leap): 1900-02-28 (Wed) + 1 -> 1900-03-01 (Thu)
+    const centuryNonLeap = shiftBusinessDays({
+      startDate: "1900-02-28",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(centuryNonLeap.ok && centuryNonLeap.data.finalDate).toBe("1900-03-01");
+
+    // US DST spring-forward weekend (2026-03-06 Fri + 1 -> 2026-03-09 Mon)
+    const dstSpring = shiftBusinessDays({
+      startDate: "2026-03-06",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(dstSpring.ok && dstSpring.data.finalDate).toBe("2026-03-09");
+    expect(dstSpring.ok && dstSpring.data.calendarDaysElapsed).toBe(3);
+
+    // Custom Fri/Sat weekend: Thu 2026-05-07 + 1 -> Sun 2026-05-10
+    const friSatAdd = shiftBusinessDays({
+      startDate: "2026-05-07",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: [5, 6],
+    });
+    expect(friSatAdd.ok && friSatAdd.data.finalDate).toBe("2026-05-10");
+
+    // 7-day workweek (no weekends off): Sat 2026-05-02 + 1 -> Sun 2026-05-03
+    const sevenDayAdd = shiftBusinessDays({
+      startDate: "2026-05-02",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: [],
+    });
+    expect(sevenDayAdd.ok && sevenDayAdd.data.finalDate).toBe("2026-05-03");
+  });
+
+  it("strictly validates numeric string edge cases and supported year boundaries", () => {
+    expect(validateBusinessDaysInput("").issue).not.toBeNull();
+    expect(validateBusinessDaysInput("   ").issue).not.toBeNull();
+    expect(validateBusinessDaysInput("-5").issue?.message).toContain("negative");
+    expect(validateBusinessDaysInput("-2.5").issue?.message).toContain("negative");
+    expect(validateBusinessDaysInput("2.5").issue?.message).toContain("decimals");
+    expect(validateBusinessDaysInput(".5").issue?.message).toContain("decimals");
+    expect(validateBusinessDaysInput("5.").issue?.message).toContain("decimals");
+    expect(validateBusinessDaysInput("abc").issue).not.toBeNull();
+    expect(validateBusinessDaysInput("1e3").issue).not.toBeNull();
+    expect(validateBusinessDaysInput("1,000").issue).not.toBeNull();
+    expect(validateBusinessDaysInput("50001").issue?.message).toContain("50,000");
+    expect(validateBusinessDaysInput("50000").value).toBe(50000);
+
+    // Year overflow guard (> 2199)
+    const yearOverflow = shiftBusinessDays({
+      startDate: "2199-12-31",
+      days: 1,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(yearOverflow.ok).toBe(false);
+
+    // Invalid calendar date
+    const invalidStart = shiftBusinessDays({
+      startDate: "2025-02-29",
+      days: 5,
+      direction: "add",
+      nonWorkingDays: DEFAULT_WEEKEND_DAYS,
+    });
+    expect(invalidStart.ok).toBe(false);
   });
 });
 

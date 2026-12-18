@@ -79,7 +79,7 @@ export default function CustomWeekendCalculatorPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd
         data={buildWebApplicationSchema({
-          name: "WorkdayPilot Custom Weekend Calculator",
+          name: "BizDayPilot Custom Weekend Calculator",
           description:
             "Customize working and non-working days from Monday through Sunday and calculate working days across any date range.",
           path: "/custom-weekend-calculator/",

@@ -9,23 +9,23 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "WorkdayPilot | Calculate Working Days & Plan Deadlines Smarter",
-    template: "%s | WorkdayPilot",
+    default: "BizDayPilot | Calculate Working Days & Plan Deadlines Smarter",
+    template: "%s | BizDayPilot",
   },
   description:
     "Calculate business days between dates, add or subtract working days, and customize weekends with fast, accurate, browser-based tools.",
-  applicationName: "WorkdayPilot",
+  applicationName: "BizDayPilot",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "WorkdayPilot",
-    title: "WorkdayPilot | Calculate Working Days & Plan Deadlines Smarter",
+    siteName: "BizDayPilot",
+    title: "BizDayPilot | Calculate Working Days & Plan Deadlines Smarter",
     description:
       "Calculate business days between dates, add or subtract working days, and customize weekends with fast, accurate, browser-based tools.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "WorkdayPilot | Calculate Working Days & Plan Deadlines Smarter",
+    title: "BizDayPilot | Calculate Working Days & Plan Deadlines Smarter",
     description:
       "Calculate business days between dates, add or subtract working days, and customize weekends with fast, accurate, browser-based tools.",
   },

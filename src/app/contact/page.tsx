@@ -10,11 +10,11 @@ import { buildBreadcrumbSchema } from "@/lib/seo/structuredData";
 export const metadata: Metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Reach the WorkdayPilot team with calculation feedback, bug reports, or regional holiday dataset requests.",
+    "Reach the BizDayPilot team with calculation feedback, bug reports, or regional holiday dataset requests.",
   path: "/contact/",
 });
 
-const SUPPORT_EMAIL = "support@workdaypilot.com";
+const SUPPORT_EMAIL = "support@bizdaypilot.com";
 
 export default function ContactPage() {
   const breadcrumbs = [
@@ -29,7 +29,7 @@ export default function ContactPage() {
 
       <header>
         <h1 className="text-3xl font-bold tracking-tight text-[#163A5F] sm:text-4xl">
-          Contact WorkdayPilot
+          Contact BizDayPilot
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[#64748B]">
           Have feedback on a calculation, spotted an edge case, or want to suggest a
@@ -49,7 +49,7 @@ export default function ContactPage() {
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <a
-              href={`mailto:${SUPPORT_EMAIL}?subject=WorkdayPilot%20Feedback`}
+              href={`mailto:${SUPPORT_EMAIL}?subject=BizDayPilot%20Feedback`}
               className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />

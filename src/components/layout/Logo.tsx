@@ -9,7 +9,7 @@ export function Logo({ className = "" }: LogoProps) {
     <Link
       href="/"
       className={`inline-flex items-center gap-2.5 text-[#163A5F] font-semibold tracking-tight focus-visible:rounded-md ${className}`}
-      aria-label="WorkdayPilot Home"
+      aria-label="BizDayPilot Home"
     >
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#163A5F] text-white shadow-xs">
         <svg
@@ -42,7 +42,7 @@ export function Logo({ className = "" }: LogoProps) {
         </svg>
       </span>
       <span className="text-lg font-bold tracking-tight text-[#163A5F]">
-        Workday<span className="text-[#2563EB]">Pilot</span>
+        BizDay<span className="text-[#2563EB]">Pilot</span>
       </span>
     </Link>
   );

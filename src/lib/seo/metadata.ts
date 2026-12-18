@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const FALLBACK_PRODUCTION_URL = "https://workdaypilot.com";
+const FALLBACK_PRODUCTION_URL = "https://www.bizdaypilot.com";
 
 /**
  * Resolves the canonical base URL without ever emitting localhost in production.
@@ -59,7 +59,7 @@ export function createPageMetadata({
       title,
       description,
       url: canonical,
-      siteName: "WorkdayPilot",
+      siteName: "BizDayPilot",
       locale: "en_US",
       type: "website",
     },

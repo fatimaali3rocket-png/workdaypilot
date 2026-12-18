@@ -1,9 +1,13 @@
 "use client";
 
-import { Calculator, RotateCcw } from "lucide-react";
+import { Calculator, Info, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { shiftBusinessDays } from "@/lib/date-calculations/engine";
-import { DEFAULT_WEEKEND_DAYS } from "@/lib/date-utils/dateOnly";
+import {
+  DEFAULT_WEEKEND_DAYS,
+  MAX_SUPPORTED_YEAR,
+  MIN_SUPPORTED_YEAR,
+} from "@/lib/date-utils/dateOnly";
 import { useClientTodayISO } from "@/lib/date-utils/useClientTodayISO";
 import type {
   DayOfWeek,
@@ -22,6 +26,16 @@ interface ShiftBusinessDaysCalculatorProps {
   idPrefix: string;
 }
 
+interface SubmittedShiftSnapshot {
+  startDate: string;
+  daysInput: string;
+  nonWorkingDaysKey: string;
+}
+
+function toWeekendKey(days: DayOfWeek[]): string {
+  return [...days].sort((a, b) => a - b).join(",");
+}
+
 export function ShiftBusinessDaysCalculator({
   direction,
   idPrefix,
@@ -37,21 +51,42 @@ export function ShiftBusinessDaysCalculator({
   const [customResult, setCustomResult] = useState<
     ShiftBusinessDaysResult | null | undefined
   >(undefined);
+  const [submittedSnapshot, setSubmittedSnapshot] =
+    useState<SubmittedShiftSnapshot | null>(null);
 
   const startDate = customStartDate ?? today;
+  const currentWeekendKey = toWeekendKey(nonWorkingDays);
 
   let result: ShiftBusinessDaysResult | null = null;
+  let activeSnapshot: SubmittedShiftSnapshot | null = submittedSnapshot;
+
   if (customResult !== undefined) {
     result = customResult;
   } else {
     const initialOutcome = shiftBusinessDays({
-      startDate,
+      startDate: today,
       days: defaultDays,
       direction,
       nonWorkingDays: DEFAULT_WEEKEND_DAYS,
     });
     result = initialOutcome.ok ? initialOutcome.data : null;
+    activeSnapshot = {
+      startDate: today,
+      daysInput: defaultDays,
+      nonWorkingDaysKey: toWeekendKey(DEFAULT_WEEKEND_DAYS),
+    };
   }
+
+  const isResultStale = Boolean(
+    result &&
+      activeSnapshot &&
+      (activeSnapshot.startDate !== startDate ||
+        activeSnapshot.daysInput !== daysInput ||
+        activeSnapshot.nonWorkingDaysKey !== currentWeekendKey)
+  );
+
+  const hasDateError = errors.some((err) => err.field === "startDate");
+  const hasDaysError = errors.some((err) => err.field === "days");
 
   function executeCalculation(
     nextDate: string,
@@ -67,16 +102,16 @@ export function ShiftBusinessDaysCalculator({
     if (outcome.ok) {
       setErrors([]);
       setCustomResult(outcome.data);
+      setSubmittedSnapshot({
+        startDate: nextDate,
+        daysInput: nextDaysRaw,
+        nonWorkingDaysKey: toWeekendKey(nextNonWorking),
+      });
     } else {
       setErrors(outcome.errors);
       setCustomResult(null);
+      setSubmittedSnapshot(null);
     }
-  }
-
-  function handleDaysChange(rawValue: string) {
-    // Prevent negative sign entry cleanly while still letting user clear or type digits
-    const sanitized = rawValue.replace(/^-+/, "");
-    setDaysInput(sanitized);
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -90,6 +125,7 @@ export function ShiftBusinessDaysCalculator({
     setNonWorkingDays(DEFAULT_WEEKEND_DAYS);
     setErrors([]);
     setCustomResult(undefined);
+    setSubmittedSnapshot(null);
   }
 
   return (
@@ -123,9 +159,16 @@ export function ShiftBusinessDaysCalculator({
             <input
               id={`${idPrefix}-date`}
               type="date"
+              min={`${MIN_SUPPORTED_YEAR}-01-01`}
+              max={`${MAX_SUPPORTED_YEAR}-12-31`}
               value={startDate}
+              aria-invalid={hasDateError || undefined}
               onChange={(e) => setCustomStartDate(e.target.value)}
-              className="mt-1.5 block w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:border-[#2563EB] focus:outline-none"
+              className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:outline-none ${
+                hasDateError
+                  ? "border-red-400 focus:border-red-500"
+                  : "border-[#E2E8F0] focus:border-[#2563EB]"
+              }`}
             />
           </div>
 
@@ -138,22 +181,21 @@ export function ShiftBusinessDaysCalculator({
             </label>
             <input
               id={`${idPrefix}-days`}
-              type="number"
-              min={0}
-              max={50000}
-              step={1}
+              type="text"
               inputMode="numeric"
+              autoComplete="off"
               placeholder="e.g. 10"
               value={daysInput}
-              onKeyDown={(e) => {
-                if (e.key === "-" || e.key === "e" || e.key === "E") {
-                  e.preventDefault();
-                }
-              }}
-              onChange={(e) => handleDaysChange(e.target.value)}
-              className="mt-1.5 block w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:border-[#2563EB] focus:outline-none"
+              aria-invalid={hasDaysError || undefined}
+              aria-describedby={`${idPrefix}-days-hint`}
+              onChange={(e) => setDaysInput(e.target.value)}
+              className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:outline-none ${
+                hasDaysError
+                  ? "border-red-400 focus:border-red-500"
+                  : "border-[#E2E8F0] focus:border-[#2563EB]"
+              }`}
             />
-            <p className="mt-1 text-xs text-[#64748B]">
+            <p id={`${idPrefix}-days-hint`} className="mt-1 text-xs text-[#64748B]">
               Enter 0 or a positive whole number (up to 50,000).
             </p>
           </div>
@@ -170,7 +212,7 @@ export function ShiftBusinessDaysCalculator({
             aria-label="Quick business day presets"
           >
             {QUICK_DAY_OPTIONS.map((preset) => {
-              const isSelected = daysInput === String(preset);
+              const isSelected = daysInput.trim() === String(preset);
               return (
                 <button
                   key={preset}
@@ -200,6 +242,16 @@ export function ShiftBusinessDaysCalculator({
           idPrefix={idPrefix}
         />
 
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs leading-relaxed text-[#64748B]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
+          <p>
+            <span className="font-semibold text-[#172033]">Counting convention:</span>{" "}
+            {isAdd
+              ? "Your Start Date is Day 0 (baseline, not counted as the 1st business day). Adding 0 returns the Start Date unchanged; adding 1 or more begins counting from the next working day and skips selected non-working days."
+              : "Your Reference Date is Day 0 (baseline). Subtracting 0 returns the Reference Date unchanged; subtracting 1 or more counts backward from the preceding working day and skips selected non-working days."}
+          </p>
+        </div>
+
         <CalculatorErrorAlert errors={errors} />
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -222,7 +274,7 @@ export function ShiftBusinessDaysCalculator({
         </div>
       </form>
 
-      {result && <ShiftResultPanel result={result} />}
+      {result && <ShiftResultPanel result={result} isStale={isResultStale} />}
     </section>
   );
 }

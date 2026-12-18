@@ -96,7 +96,25 @@ export function validateBusinessDaysInput(
         },
       };
     }
-    if (!/^-?\d+(\.\d+)?$/.test(trimmed)) {
+    if (/^-\d+(\.\d*)?$|^-\.\d+$/.test(trimmed)) {
+      return {
+        value: null,
+        issue: {
+          field,
+          message: "Business days cannot be negative. Enter 0 or a positive whole number.",
+        },
+      };
+    }
+    if (/^(\d+\.\d*|\.\d+)$/.test(trimmed)) {
+      return {
+        value: null,
+        issue: {
+          field,
+          message: "Enter a whole number of business days (decimals are not supported).",
+        },
+      };
+    }
+    if (!/^\d+$/.test(trimmed)) {
       return {
         value: null,
         issue: {

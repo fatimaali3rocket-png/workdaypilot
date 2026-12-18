@@ -44,7 +44,7 @@ export function buildWebApplicationSchema({
     },
     publisher: {
       "@type": "Organization",
-      name: "WorkdayPilot",
+      name: "BizDayPilot",
       url: buildCanonicalUrl("/"),
     },
   };

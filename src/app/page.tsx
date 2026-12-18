@@ -21,7 +21,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildWebApplicationSchema } from "@/lib/seo/structuredData";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "WorkdayPilot | Calculate Working Days & Plan Deadlines Smarter",
+  title: "BizDayPilot | Calculate Working Days & Plan Deadlines Smarter",
   description:
     "Calculate business days between dates, add or subtract working days, and customize weekends with fast, accurate, free browser-based calculators.",
   path: "/",
@@ -38,9 +38,9 @@ export const metadata: Metadata = createPageMetadata({
 
 const HOME_FAQS: FaqItem[] = [
   {
-    question: "What counts as a business day on WorkdayPilot?",
+    question: "What counts as a business day on BizDayPilot?",
     answer:
-      "By default, business days are Monday through Friday, with Saturday and Sunday treated as non-working weekend days. On every WorkdayPilot calculator, you can also customize which days of the week count as working or non-working days.",
+      "By default, business days are Monday through Friday, with Saturday and Sunday treated as non-working weekend days. On every BizDayPilot calculator, you can also customize which days of the week count as working or non-working days.",
   },
   {
     question: "Should I include or exclude the start and end dates?",
@@ -50,7 +50,7 @@ const HOME_FAQS: FaqItem[] = [
   {
     question: "Are public holidays automatically excluded?",
     answer:
-      "Not in MVP 1.0. Because public and bank holidays vary by country, state, province, and territory (across the US, UK, Canada, and Australia), WorkdayPilot does not deduct unverified holiday dates automatically. The country selector shows how holiday support is structured for future verified releases.",
+      "Not in MVP 1.0. Because public and bank holidays vary by country, state, province, and territory (across the US, UK, Canada, and Australia), BizDayPilot does not deduct unverified holiday dates automatically. The country selector shows how holiday support is structured for future verified releases.",
   },
   {
     question: "How does adding or subtracting 0 business days work?",
@@ -60,7 +60,7 @@ const HOME_FAQS: FaqItem[] = [
   {
     question: "Do my dates stay private?",
     answer:
-      "Yes. All date math runs locally inside your web browser using JavaScript. WorkdayPilot does not require an account and does not send or store your selected dates on a server.",
+      "Yes. All date math runs locally inside your web browser using JavaScript. BizDayPilot does not require an account and does not send or store your selected dates on a server.",
   },
 ];
 
@@ -120,7 +120,7 @@ const BENEFITS = [
 
 export default function HomePage() {
   const schema = buildWebApplicationSchema({
-    name: "WorkdayPilot Business Days & Deadline Calculators",
+    name: "BizDayPilot Business Days & Deadline Calculators",
     description:
       "Calculate working days between dates, add or subtract business days, and plan deadlines smarter.",
     path: "/",
@@ -259,11 +259,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Use WorkdayPilot */}
+      {/* Why Use BizDayPilot */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-bold tracking-tight text-[#163A5F] sm:text-3xl">
-            Why Use WorkdayPilot
+            Why Use BizDayPilot
           </h2>
           <p className="mt-2 text-base text-[#64748B]">
             Built for teams and professionals who want dependable date math without

@@ -8,7 +8,7 @@ import { buildBreadcrumbSchema } from "@/lib/seo/structuredData";
 export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
-    "WorkdayPilot Privacy Policy explaining how client-side browser calculations handle your inputs.",
+    "BizDayPilot Privacy Policy explaining how client-side browser calculations handle your inputs.",
   path: "/privacy-policy/",
 });
 
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-[#163A5F]">1. Overview</h2>
           <p className="mt-2">
-            WorkdayPilot is designed to respect your privacy. Our date and working-day
+            BizDayPilot is designed to respect your privacy. Our date and working-day
             calculators operate locally inside your web browser without requiring user
             accounts, sign-ins, or database storage.
           </p>
@@ -46,9 +46,9 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="mt-2">
             When you enter start dates, end dates, day counts, or custom weekday
-            schedules on WorkdayPilot, those calculations are executed client-side using
+            schedules on BizDayPilot, those calculations are executed client-side using
             JavaScript. Your entered dates and results are not transmitted to or stored in
-            a WorkdayPilot application database.
+            a BizDayPilot application database.
           </p>
         </section>
 
